@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>LikesPlus · Autoridade Digital & Comunidade no Telegram</title>
+  <!-- Fonte moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0B0E14;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #FFFFFF;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 🌟 FUNDO ANIMADO: Ícones de redes sociais e emojis flutuantes */
+    .background-decor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    .floating-icon {
+      position: absolute;
+      color: #00E5FF;
+      font-size: 2.8rem;
+      filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.3));
+      animation: floatSlow 18s infinite ease-in-out;
+      opacity: 0.25;
+    }
+
+    /* Emojis específicos */
+    .floating-emoji {
+      position: absolute;
+      font-size: 3.2rem;
+      filter: drop-shadow(0 0 12px rgba(30, 58, 138, 0.4));
+      animation: floatSlow 22s infinite alternate ease-in-out;
+      opacity: 0.2;
+    }
+
+    /* Variações de tempo e posição */
+    .icon-1 { top: 12%; left: 3%; animation-duration: 20s; }
+    .icon-2 { top: 70%; left: 8%; animation-duration: 25s; font-size: 3.5rem; }
+    .icon-3 { top: 25%; right: 5%; animation-duration: 16s; }
+    .icon-4 { bottom: 15%; right: 12%; animation-duration: 30s; font-size: 4rem; }
+    .icon-5 { top: 55%; right: 3%; animation-duration: 19s; }
+    .icon-6 { top: 85%; left: 20%; animation-duration: 23s; }
+    .icon-7 { top: 40%; left: 15%; animation-duration: 27s; }
+    .icon-8 { bottom: 30%; right: 25%; animation-duration: 21s; }
+    
+    .emoji-1 { top: 15%; left: 18%; }
+    .emoji-2 { bottom: 25%; right: 15%; }
+    .emoji-3 { top: 60%; left: 25%; }
+    .emoji-4 { bottom: 40%; right: 8%; }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-25px) rotate(3deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    /* Conteúdo principal fica acima do fundo */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.08);
+      background: transparent;
+      backdrop-filter: blur(2px);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo .likes {
+      color: #1E3A8A;
+    }
+
+    .logo .plus {
+      color: #00E5FF;
+    }
+
+    .support-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 229, 255, 0.05);
+      padding: 10px 18px;
+      border-radius: 40px;
+      border: 1px solid rgba(0, 229, 255, 0.15);
+      font-weight: 500;
+      font-size: 14px;
+      color: #B0C4DE;
+    }
+
+    .support-badge::before {
+      content: "💬";
+      font-size: 16px;
+    }
+
+    /* Hero section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 48px;
+      padding: 60px 0 40px;
+    }
+
+    .hero-content {
+      flex: 1 1 400px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 8vw, 56px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .hero h1 .autoridade {
+      color: #1E3A8A;
+    }
+
+    .hero h1 .digital {
+      color: #00E5FF;
+    }
+
+    .subheadline {
+      font-size: 18px;
+      color: #B0C4DE;
+      margin-bottom: 32px;
+      max-width: 550px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: #00E5FF;
+      color: #0B0E14;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 18px 36px;
+      border-radius: 60px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 10px 25px -5px rgba(0, 229, 255, 0.2);
+      border: none;
+      cursor: pointer;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 20;
+    }
+
+    .cta-button:hover {
+      background: #33ebff;
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px -8px rgba(0, 229, 255, 0.3);
+    }
+
+    .microcopy {
+      font-size: 14px;
+      color: #7A8AA0;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .microcopy span::before {
+      content: "✓";
+      color: #00E5FF;
+      margin-right: 8px;
+      font-weight: bold;
+    }
+
+    .hero-visual {
+      flex: 1 1 300px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-mockup {
+      background: #161B26;
+      padding: 20px 12px 8px;
+      border-radius: 48px;
+      box-shadow: 0 30px 50px -10px rgba(0,0,0,0.7), 0 0 0 2px #1E2A3A inset;
+      max-width: 280px;
+      border: 1px solid #2A3A5C;
+      backdrop-filter: blur(8px);
+    }
+
+    .mockup-screen {
+      background: #0F131C;
+      border-radius: 32px;
+      padding: 24px 16px;
+      text-align: center;
+      border: 1px solid #1E3A8A;
+    }
+
+    .telegram-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      color: #00E5FF;
+      font-weight: 600;
+    }
+
+    .message-bubble {
+      background: #1E3A8A;
+      padding: 16px;
+      border-radius: 20px 20px 8px 20px;
+      color: white;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .message-bubble .bot-name {
+      color: #00E5FF;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 12px;
+    }
+
+    .stat-item {
+      font-size: 14px;
+    }
+
+    .stat-value {
+      color: #00E5FF;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    /* Benefícios */
+    .benefits {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 48px;
+      text-align: center;
+      color: #FFFFFF;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(22, 27, 38, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 32px 24px;
+      border: 1px solid #252F3F;
+      transition: transform 0.2s;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.4);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #1E3A8A;
+      background: rgba(22, 27, 38, 0.9);
+    }
+
+    .card-icon {
+      font-size: 40px;
+      margin-bottom: 24px;
+      color: #00E5FF;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #B0C4DE;
+      font-size: 16px;
+    }
+
+    /* Seção Comunidade */
+    .community-section {
+      padding: 40px 0 60px;
+    }
+
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .community-card {
+      background: rgba(22, 27, 38, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 32px 24px;
+      border: 1px solid #252F3F;
+      text-align: center;
+      transition: transform 0.2s;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.4);
+    }
+
+    .community-card:hover {
+      transform: translateY(-6px);
+      border-color: #00E5FF;
+      background: rgba(22, 27, 38, 0.9);
+    }
+
+    .community-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .community-card h3 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      color: #FFFFFF;
+    }
+
+    .community-card p {
+      color: #B0C4DE;
+      margin-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .community-button {
+      display: inline-block;
+      background: transparent;
+      color: #00E5FF;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      border: 2px solid #00E5FF;
+      transition: all 0.2s ease;
+    }
+
+    .community-button:hover {
+      background: #00E5FF;
+      color: #0B0E14;
+    }
+
+    /* Como funciona */
+    .how-works {
+      padding: 40px 0 60px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .step {
+      flex: 1 1 180px;
+      text-align: center;
+      background: rgba(22, 27, 38, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 30px 20px;
+      border-radius: 24px;
+      border: 1px solid #252F3F;
+    }
+
+    .step-number {
+      background: #1E3A8A;
+      width: 50px;
+      height: 50px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-weight: 700;
+      font-size: 22px;
+      color: white;
+      border: 2px solid #00E5FF;
+    }
+
+    .step h4 {
+      margin-bottom: 12px;
+      color: #00E5FF;
+    }
+
+    .step p {
+      color: #B0C4DE;
+      font-size: 15px;
+    }
+
+    /* FAQ */
+    .faq {
+      padding: 40px 0 60px;
+    }
+
+    .faq-item {
+      background: rgba(22, 27, 38, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      margin-bottom: 16px;
+      padding: 24px 28px;
+      border-left: 6px solid #00E5FF;
+    }
+
+    .faq-question {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: white;
+    }
+
+    .faq-answer {
+      color: #B0C4DE;
+      font-size: 16px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 60px 0 40px;
+      border-top: 1px solid #1E2A3A;
+      backdrop-filter: blur(4px);
+    }
+
+    .footer-title {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .footer .credibilidade {
+      color: #00E5FF;
+    }
+
+    .footer .cta-button {
+      margin-bottom: 32px;
+    }
+
+    .copyright {
+      color: #6A7C94;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      background: #1E2A3A;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00E5FF;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .social-icon:hover {
+      background: #1E3A8A;
+    }
+
+    /* Responsivo */
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 30px;
+        text-align: center;
+      }
+      .hero-content {
+        text-align: center;
+      }
+      .microcopy {
+        justify-content: center;
+      }
+      .header {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .phone-mockup {
+        max-width: 260px;
+      }
+      .floating-icon, .floating-emoji {
+        opacity: 0.15; /* reduz em mobile */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- FUNDO ANIMADO: Ícones de redes sociais e emojis -->
+  <div class="background-decor">
+    <div class="floating-icon icon-1">
+        <svg width="80" height="80" viewBox="0 0 448 512" fill="#25D366" style="opacity: 0.9;"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.4-8.6-44.6-27.6-16.5-14.7-27.6-32.8-30.8-38.4-3.2-5.6-.3-8.6 2.5-11.4 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.2 3.7-5.5 5.5-9.2 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.5 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    </div>
+
+    <div class="floating-icon icon-2">
+        <svg width="80" height="80" viewBox="0 0 512 512" fill="#9146FF" style="opacity: 0.9;"><path d="M391.17,103.47H352.54v109.7h38.63ZM285,103.47H246.37v109.7H285ZM120.83,32,48,103.47V412.53h102.33V480l67.72-67.47h61L464,228.47V32ZM415.63,212l-77.26,77.26H265.67l-54.12,54.12V289.26H136.26V80.53H415.63Z"/></svg>
+    </div>
+
+    <div class="floating-icon icon-3">
+        <svg width="80" height="80" viewBox="0 0 640 512" fill="#5865F2" style="opacity: 0.9;"><path d="M524.5 69.8a503.3 503.3 0 0 0 -124.2-38.5 2.4 2.4 0 0 0 -2.5 1.2 344 344 0 0 0 -15.1 31.1 462.5 462.5 0 0 0 -137.4 0 341.5 341.5 0 0 0 -15.2-31.1 2.4 2.4 0 0 0 -2.5-1.2 503.3 503.3 0 0 0 -124.2 38.5 2.5 2.5 0 0 0 -1 1c-81.3 121.5-103.7 240-92.4 356.5a2.5 2.5 0 0 0 1 1.8 506.7 506.7 0 0 0 152.2 77.1 2.5 2.5 0 0 0 2.7-1 350.1 350.1 0 0 0 31.2-50.7 2.5 2.5 0 0 0 -1.4-3.5 328.7 328.7 0 0 1 -47.4-22.5 2.5 2.5 0 0 1 -.2-4.1c3.2-2.4 6.3-4.9 9.3-7.5a2.5 2.5 0 0 1 2.6-.3c101 46.5 210.3 46.5 310.2 0a2.5 2.5 0 0 1 2.6.3c3 2.6 6.1 5.1 9.3 7.5a2.5 2.5 0 0 1 -.2 4.1 328.7 328.7 0 0 1 -47.4 22.5 2.5 2.5 0 0 0 -1.4 3.5 350.1 350.1 0 0 0 31.2 50.7 2.5 2.5 0 0 0 2.7 1 506.7 506.7 0 0 0 152.2-77.1 2.5 2.5 0 0 0 1-1.8c12.7-133 2.1-250.7-92.4-356.5a2.5 2.5 0 0 0 -1-1zM215.8 339.6c-29.7 0-54.1-27.3-54.1-60.6s23.9-60.6 54.1-60.6c30.4 0 54.5 27.5 54.1 60.6 0 33.3-23.9 60.6-54.1 60.6zm208.4 0c-29.7 0-54.1-27.3-54.1-60.6s23.9-60.6 54.1-60.6c30.4 0 54.5 27.5 54.1 60.6 0 33.3-23.9 60.6-54.1 60.6z"/></svg>
+    </div>
+
+    <div class="floating-icon icon-4">
+        <svg width="80" height="80" viewBox="0 0 496 512" fill="#0088cc" style="opacity: 0.9;"><path d="M248 8C111 8 0 119 0 256s111 248 248 248 248-111 248-248S385 8 248 8zm121.8 169.9l-40.7 191.8c-3 13.6-11.1 16.9-22.4 10.5l-62-45.7-29.9 28.8c-3.3 3.3-6.1 6.1-12.5 6.1l4.4-63.1 114.9-103.8c5-4.4-1.1-6.9-7.7-2.5l-142 89.4-61.2-19.1c-13.3-4.2-13.6-13.3 2.8-19.7l239.1-92.2c11.1-4 20.8 2.7 17.2 19.5z"/></svg>
+    </div>
+
+    <div class="floating-icon icon-5">
+        <svg width="80" height="80" viewBox="0 0 448 512" fill="#0077B5" style="opacity: 0.9;"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+    </div>
+
+    <div class="floating-icon icon-6">
+        <svg width="80" height="80" viewBox="0 0 512 512" fill="#1877F2" style="opacity: 0.9;"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.38 19.12-40.38 38.73V256h68.75l-11 71.69h-57.75V501C413.31 482.38 504 379.78 504 256z"/></svg>
+    </div>
+
+    <div class="floating-icon icon-7">
+        <svg width="80" height="80" viewBox="0 0 448 512" fill="#ffffff" style="opacity: 0.9;"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.32h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+    </div>
+</div>
+
+    <!-- Header -->
+    <header class="header">
+  <div class="logo" style="font-size: 2.5rem; font-weight: bold; display: flex; align-items: center;">
+    <span class="likes">Likes</span>
+    <span class="plus" style="position: relative;">
+      <span style="position: absolute; top: -18px; left: 9px; font-size: 1.2rem; color: #FFD700;">👑</span>P<span style="margin-left: -2px;">lus</span>
+    </span>
+  </div>
+</header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>
+          Eleve Sua <span class="autoridade">Autoridade</span><br>
+          <span class="digital">Digital</span> Hoje.<br>
+          Sem Esperar a Próxima Semana.
+        </h1>
+        <p class="subheadline">
+          Gestão estratégica de presença social automatizada. Ative o <strong>Impulsionamento de Engajamento</strong> da sua conta e receba a consultoria diretamente no seu <strong>Telegram</strong> em menos de 2 minutos.
+        </p>
+        <a href="https://t.me/Likesplusbot" class="cta-button" id="mainCta">ACESSAR PLATAFORMA NO TELEGRAM ➔</a>
+        <div class="microcopy">
+          <span>Sem bloqueios criativos</span>
+          <span>Método validado por especialistas em Social Growth</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-mockup">
+          <div class="mockup-screen">
+            <div class="telegram-header">
+              <span>📱 LikesPlus Bot</span>
+              <span style="margin-left:auto;">⚡</span>
+            </div>
+            <div class="message-bubble">
+              <div class="bot-name">🤖 Assistente</div>
+              <div>Relatório de Crescimento Estratégico concluído. Seu perfil está com +32% de Autoridade Digital.</div>
+            </div>
+            <div class="stats">
+              <div class="stat-item">
+                <div class="stat-value">1.2k</div>
+                <div>Alcance</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">98%</div>
+                <div>Retenção</div>
+              </div>
+            </div>
+            <div style="margin-top: 16px; color: #00E5FF; font-size: 12px;">⬆️ Próximo relatório em 4h</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefícios (3 pilares) -->
+    <section class="benefits">
+      <h2 class="section-title">Crescimento inteligente, <br>sem complicações</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Velocidade Imediata</h3>
+          <p>Ativação processada em minutos. Nossa tecnologia monitora sua <strong>Autoridade Digital</strong> 24h para aplicar o engajamento de forma orgânica e escalonada.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>Segurança de Perfil</h3>
+          <p>Protocolo 100% privado via API de Análise. Não solicitamos senhas. Apenas <strong>Gestão de Presença Social</strong> baseada em métricas públicas.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <h3>Suporte no Telegram</h3>
+          <p>Diferente de painéis confusos, você recebe seu <strong>Relatório de Crescimento Estratégico</strong> via bot com atendimento humano disponível 24/7.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comunidade de Divulgação -->
+    <section class="community-section">
+  <h2 class="section-title">Amplie sua <span style="color:#00E5FF;">Rede de Contatos</span></h2>
+  
+  <div class="community-grid">
+    <div class="community-card" style="text-align: center; padding: 20px;">
+      <div class="community-icon" style="margin-bottom: 15px; display: flex; justify-content: center;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 496 512" fill="#0088cc">
+          <path d="M248 8C111 8 0 119 0 256s111 248 248 248 248-111 248-248S385 8 248 8zm121.8 169.9l-40.7 191.8c-3 13.6-11.1 16.9-22.4 10.5l-62-45.7-29.9 28.8c-3.3 3.3-6.1 6.1-12.5 6.1l4.4-63.1 114.9-103.8c5-4.4-1.1-6.9-7.7-2.5l-142 89.4-61.2-19.1c-13.3-4.2-13.6-13.3 2.8-19.7l239.1-92.2c11.1-4 20.8 2.7 17.2 19.5z"/>
+        </svg>
+      </div>
+      
+      <h3>LikesPlus - Grupo</h3>
+      <p>Conecte-se com outros criadores e profissionais. Compartilhe seus conteúdos, troque experiências e impulsione seu alcance em um ambiente focado em <strong>Gestão de Presença Social</strong>.</p>
+      
+      <a href="https://t.me/LikesplusMarketing" class="community-button" target="_blank" style="text-decoration: none;">
+        ENTRAR NO GRUPO TELEGRAM ➔
+      </a>
+    </div>
+  </div>
+</section>
+
+        <div class="community-card">
+          <div class="community-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 448 512" fill="#25D366">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.4-8.6-44.6-27.6-16.5-14.7-27.6-32.8-30.8-38.4-3.2-5.6-.3-8.6 2.5-11.4 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.2 3.7-5.5 5.5-9.2 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.5 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+    </svg>
+</div>
+
+          <h3>Comunidade WhatsApp</h3>
+          <p>Participe da nossa rede exclusiva no WhatsApp. Um espaço dinâmico para divulgação de conteúdo, networking e acesso a dicas rápidas de <strong>Crescimento Estratégico</strong>.</p>
+          <a href="https://chat.whatsapp.com/D4YBFMm0CsU4pbMlimFZhA" class="community-button" target="_blank">PARTICIPAR DO GRUPO WHATSAPP ➔</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-title">
+        Faça seu pedido <span class="credibilidade">Agora</span>.
+      </div>
+      <a href="https://t.me/Likesplusbot" class="cta-button" id="footerCta">🚀 LOJA NO TELEGRAM ➔</a>
+      
+    <!-- Como funciona -->
+    <section class="how-works">
+      <h2 class="section-title">Sua Jornada para a <span style="color:#00E5FF;">Relevância</span> no Algoritmo</h2>
+      <div class="timeline">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h4>🎯 Acesse o LikesPlus</h4>
+          <p>Clique no botão e entre no nosso canal exclusivo no Telegram.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h4>⚙️ Defina a Estratégia</h4>
+          <p>Escolha o plano de <strong>Impulsionamento de Engajamento</strong> ideal para seu nicho.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h4>📈 Observe a Autoridade</h4>
+          <p>Veja seu perfil ganhar tração relevante enquanto focamos na retenção.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+      <h2 class="section-title">Consultoria Digital · Dúvidas Frequentes</h2>
+      <div class="faq-item">
+        <div class="faq-question">1. Como exatamente o LikesPlus impulsiona minha autoridade digital sem usar métodos invasivos?</div>
+        <div class="faq-answer">Diferente de serviços genéricos, o LikesPlus atua como uma <strong>Gestão de Presença Social</strong>. Utilizamos algoritmos de segmentação para posicionar seu perfil nas redes de usuários que realmente consomem conteúdo do seu nicho. O resultado é um <strong>Crescimento Estratégico</strong> que melhora sua taxa de cliques e alcance orgânico.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">2. Preciso entregar minha senha ou acesso à minha conta para usar a consultoria?</div>
+        <div class="faq-answer"><strong>Nunca.</strong> A segurança é o pilar do nosso método. Para ativar o <strong>Impulsionamento de Engajamento</strong>, você apenas precisa definir seu @username público. O processo é gerenciado 100% via link do Telegram, sem comprometer suas credenciais ou privacidade.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">3. O suporte é automatizado ou tem alguém real para me ajudar com a estratégia?</div>
+        <div class="faq-answer">Nosso bot no Telegram cuida da parte técnica e da entrega dos relatórios de <strong>Autoridade Digital</strong> automaticamente. Porém, mantemos uma equipe de <strong>Consultoria Estratégica</strong> ativa 24/7 no chat. Se você tiver dúvidas sobre qual o melhor horário para postar ou como interpretar o relatório de crescimento, fale diretamente com um especialista.</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-title">
+        Faça seu pedido <span class="credibilidade">Agora</span>.
+      </div>
+      <a href="https://t.me/Likesplusbot" class="cta-button" id="footerCta">🚀 LOJA NO TELEGRAM ➔</a>
+      
+      <div class="social-icons">
+        <a href="https://t.me/LikesplusMarketing" class="social-icon" target="_blank" aria-label="Telegram">T</a>
+        <a href="#" class="social-icon" aria-label="Instagram">I</a>
+        <a href="#" class="social-icon" aria-label="LinkedIn">L</a>
+      </div>
+      
+      <div class="copyright">
+        © 2025 LikesPlus — <strong>Impulsionamento e Engajamento</strong> Profissional. Resultados variam conforme o segmento de mercado. Consultoria de <strong>Autoridade Digital</strong>.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
